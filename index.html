@@ -395,6 +395,21 @@ form .btn{min-height:48px;padding:12px 20px}
 .lk b{font-size:15px}
 .lk .arr{width:20px;height:20px}
 .assure{margin-top:16px;font-size:14px;gap:8px}
+/* меню: всегда в одну строку */
+nav.main{flex-wrap:nowrap;white-space:nowrap}
+nav.main a{white-space:nowrap;line-height:1.2}
+@media(max-width:1340px){nav.main a{padding:8px 11px;font-size:13.5px}.top .desc{display:none}}
+@media(max-width:1180px){nav.main{display:none}}
+/* заявка: оживает при наведении, при заполнении — крупнее, фон размыт */
+.fdim{position:fixed;inset:0;z-index:5;background:rgba(6,24,28,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
+#f{z-index:6}
+#f.in{transition:transform .45s cubic-bezier(.2,.9,.3,1.2),box-shadow .45s}
+@media(min-width:901px) and (pointer:fine){
+ #f.in:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 0 0 1px rgba(124,242,180,.45),0 50px 90px rgba(0,0,0,.5),0 0 60px rgba(124,242,180,.18)}
+ .fz .fdim{opacity:1;pointer-events:auto}
+ .fz #f.in{transform:scale(1.045);box-shadow:0 0 0 1.5px var(--mint),0 60px 110px rgba(0,0,0,.6),0 0 90px rgba(124,242,180,.3)}
+ .fz #f.in::before{animation-duration:2.5s}
+}
 </style>
 </head>
 <body>
@@ -563,6 +578,7 @@ form .btn{min-height:48px;padding:12px 20px}
 <span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#7CF2B4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Заявка ни к чему не обязывает: сначала обсудим задачу</span>
 </div>
 </div>
+<div class="fdim" id="fdim" aria-hidden="true"></div>
 <form id="f" class="rv d2" novalidate>
 <h3>Заявка на отчёт</h3>
 <label class="fl2">Название компании<input name="company" id="company" autocomplete="organization" required placeholder="ОсОО «Фарма Плюс»"></label>
@@ -663,6 +679,12 @@ if(pmx&&!reduce){const ctx=pmx.getContext('2d');let cols=[],run=false,W=0,H=0;co
  new IntersectionObserver(es=>{for(const e of es){run=e.isIntersecting;if(run)tick()}}).observe(pmx);}
 const pt=document.getElementById('ptotal');
 if(pt){const po=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;setTimeout(()=>count(pt,+pt.dataset.to,1600),reduce?0:1500);po.disconnect()}},{threshold:.3});po.observe(pt)}
+// заявка: фокус → крупнее и размытый фон
+{const fm=document.getElementById('f'),dim=document.getElementById('fdim');
+ fm.addEventListener('focusin',()=>document.body.classList.add('fz'));
+ fm.addEventListener('focusout',()=>setTimeout(()=>{if(!fm.contains(document.activeElement))document.body.classList.remove('fz')},120));
+ dim.addEventListener('click',()=>{document.activeElement&&document.activeElement.blur();document.body.classList.remove('fz')});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fz')){document.activeElement.blur();document.body.classList.remove('fz')}});}
 const top=document.getElementById('top');
 const onScroll=()=>top.classList.toggle('solid',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;el.classList.add('in');for(const c of el.querySelectorAll('.cnt'))count(c,+c.dataset.to,1500);if(el.classList.contains('cnt'))count(el,+el.dataset.to,1500);io.unobserve(el)}},{threshold:.25});
