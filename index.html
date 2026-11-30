@@ -598,7 +598,7 @@ f.addEventListener('submit',async ev=>{
   err.textContent='';const v=id=>document.getElementById(id).value.trim();
   const text='Здравствуйте! Заявка с сайта PharmaData.kg\nКомпания: '+v('company')+'\nФИО: '+v('name')+'\nТелефон: '+fullPhone()+'\nПочта: '+v('email')+(v('message')?'\nЗадача: '+v('message'):'');
   document.getElementById('waLink').href='https://wa.me/'+WA+'?text='+encodeURIComponent(text);
-  if(EMAIL){try{await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Заявка с сайта PharmaData.kg',_template:'table','Компания':v('company'),'ФИО':v('name'),'Телефон':fullPhone(),'Почта':v('email'),'Задача':v('message')})})}catch(e){}}
+  try{await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'16b8186d-9ed1-424a-b510-6ff5cd374b42',subject:'Заявка с сайта PharmaData.kg: '+v('company'),from_name:'Сайт PharmaData.kg',replyto:v('email'),'Компания':v('company'),'ФИО':v('name'),'Телефон':fullPhone(),'Почта':v('email'),'Задача':v('message')||'—'})})}catch(e){}
   f.classList.add('is-sent');f.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
 });
 for(const id of ids)document.getElementById(id).addEventListener('input',e=>e.target.setAttribute('aria-invalid','false'));
