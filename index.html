@@ -479,7 +479,7 @@ footer nav{margin:0;background:none;border:0;padding:0}
 <h3>Заявка на отчёт</h3>
 <label class="fl2">Название компании<input name="company" id="company" autocomplete="organization" required placeholder="ОсОО «Фарма Плюс»"></label>
 <label class="fl2">ФИО<input name="name" id="name" autocomplete="name" required placeholder="Фамилия Имя Отчество"></label>
-<div class="fl2"><label for="phone">Телефон</label><div class="tel"><select id="cc" aria-label="Код страны"><option value="996" data-len="9" data-ph="555 123 456" selected>KG +996</option><option value="7" data-len="10" data-ph="701 123 45 67">KZ +7</option><option value="7" data-len="10" data-ph="912 345 67 89">RU +7</option><option value="998" data-len="9" data-ph="90 123 45 67">UZ +998</option><option value="992" data-len="9" data-ph="90 123 45 67">TJ +992</option><option value="90" data-len="10" data-ph="532 123 45 67">TR +90</option><option value="" data-len="0" data-ph="код страны и номер">Другая</option></select><input name="phone" id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="555 123 456" maxlength="15"></div><small class="hint" id="phint">Только цифры, 9 цифр после +996</small></div>
+<div class="fl2"><label for="phone">Телефон</label><div class="tel"><select id="cc" aria-label="Код страны"><option value="996" data-len="9" data-g="3,3,3" data-ph="555 123 456" selected>KG +996</option><option value="7" data-len="10" data-g="3,3,2,2" data-ph="701 123 45 67">KZ +7</option><option value="7" data-len="10" data-g="3,3,2,2" data-ph="912 345 67 89">RU +7</option><option value="998" data-len="9" data-g="2,3,2,2" data-ph="90 123 45 67">UZ +998</option><option value="992" data-len="9" data-g="2,3,2,2" data-ph="90 123 45 67">TJ +992</option><option value="90" data-len="10" data-g="3,3,2,2" data-ph="532 123 45 67">TR +90</option><option value="" data-len="0" data-g="3,3,3,3,3" data-ph="код страны и номер">Другая</option></select><input name="phone" id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="555 123 456"></div><small class="hint" id="phint">Только цифры, 9 цифр после +996</small></div>
 <label class="fl2">Почта<input name="email" id="email" type="email" autocomplete="email" required placeholder="name@company.kg"></label>
 <label class="fl2"><span>Какой отчёт нужен <em>— необязательно</em></span><textarea name="message" id="message" placeholder="Например: вторичка по 4 дистрибьюторам, ежемесячно"></textarea></label>
 <label class="agree"><input type="checkbox" id="agree">Согласен на обработку данных для связи со мной</label>
@@ -544,12 +544,16 @@ if(ml){
 // телефон: только цифры, длина по стране
 const cc=document.getElementById('cc'),ph=document.getElementById('phone'),phint=document.getElementById('phint');
 const opt=()=>cc.options[cc.selectedIndex];
-const setCC=()=>{const o=opt(),n=+o.dataset.len;ph.placeholder=o.dataset.ph;ph.maxLength=n||15;phint.textContent=n?'Только цифры, '+n+' цифр после +'+o.value:'Только цифры: код страны и номер, без «+»';ph.value=ph.value.replace(/\D/g,'').slice(0,n||15)};
+const digits=()=>ph.value.replace(/\D/g,'');
+const maxD=()=>+opt().dataset.len||15;
+const fmtP=d=>{const g=opt().dataset.g.split(',').map(Number);let out=[],i=0;for(const n of g){if(i>=d.length)break;out.push(d.slice(i,i+n));i+=n}if(i<d.length)out.push(d.slice(i));return out.join(' ')};
+const reformat=()=>{const pos=ph.selectionStart||0,before=ph.value.slice(0,pos).replace(/\D/g,'').length;const d=digits().slice(0,maxD());ph.value=fmtP(d);let k=0,c=0;while(c<ph.value.length&&k<before){if(/\d/.test(ph.value[c]))k++;c++}try{if(document.activeElement===ph)ph.setSelectionRange(c,c)}catch(e){}};
+const setCC=()=>{const o=opt(),n=+o.dataset.len;ph.placeholder=o.dataset.ph;phint.textContent=n?'Только цифры, '+n+' цифр после +'+o.value:'Только цифры: код страны и номер, без «+»';ph.value=fmtP(digits().slice(0,maxD()))};
 cc.addEventListener('change',()=>{setCC();ph.focus()});setCC();
-ph.addEventListener('input',()=>{const p=ph.selectionStart,before=ph.value.length;ph.value=ph.value.replace(/\D/g,'').slice(0,ph.maxLength);try{ph.setSelectionRange(p-(before-ph.value.length),p-(before-ph.value.length))}catch(e){}});
-ph.addEventListener('keydown',e=>{if(e.key.length===1&&!/[0-9]/.test(e.key)&&!e.ctrlKey&&!e.metaKey)e.preventDefault()});
-const phoneOk=()=>{const n=+opt().dataset.len,d=ph.value;return n?d.length===n:(d.length>=8&&d.length<=15)};
-const fullPhone=()=>{const o=opt();return o.value?'+'+o.value+' '+ph.value:'+'+ph.value};
+ph.addEventListener('input',reformat);
+ph.addEventListener('keydown',e=>{if(e.key.length===1&&!/[0-9]/.test(e.key)&&!e.ctrlKey&&!e.metaKey)e.preventDefault();if(e.key.length===1&&/[0-9]/.test(e.key)&&digits().length>=maxD()&&ph.selectionStart===ph.selectionEnd)e.preventDefault()});
+const phoneOk=()=>{const n=+opt().dataset.len,d=digits();return n?d.length===n:(d.length>=8&&d.length<=15)};
+const fullPhone=()=>{const o=opt();return o.value?'+'+o.value+' '+fmtP(digits()):'+'+digits()};
 const top=document.getElementById('top');
 const onScroll=()=>top.classList.toggle('solid',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;el.classList.add('in');for(const c of el.querySelectorAll('.cnt'))count(c,+c.dataset.to,1500);if(el.classList.contains('cnt'))count(el,+el.dataset.to,1500);io.unobserve(el)}},{threshold:.25});
