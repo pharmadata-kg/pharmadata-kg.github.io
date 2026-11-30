@@ -398,7 +398,7 @@ form .btn{min-height:48px;padding:12px 20px}
 /* меню: всегда в одну строку */
 nav.main{flex-wrap:nowrap;white-space:nowrap}
 nav.main a{white-space:nowrap;line-height:1.2}
-@media(max-width:1340px){nav.main a{padding:8px 11px;font-size:13.5px}.top .desc{display:none}}
+
 @media(max-width:1180px){nav.main{display:none}}
 /* заявка: оживает при наведении, при заполнении — крупнее, фон размыт */
 .fdim{position:fixed;inset:0;z-index:5;background:rgba(6,24,28,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
@@ -410,6 +410,17 @@ nav.main a{white-space:nowrap;line-height:1.2}
  .fz #f.in{transform:scale(1.045);box-shadow:0 0 0 1.5px var(--mint),0 60px 110px rgba(0,0,0,.6),0 0 90px rgba(124,242,180,.3)}
  .fz #f.in::before{animation-duration:2.5s}
 }
+/* шапка: меню крупнее, кнопка короче, подпись под логотипом всегда */
+nav.main a{padding:9px 13px;font-size:14.5px}
+.top .desc{letter-spacing:1.7px}
+.top .btn{padding:8px 14px;font-size:14px;gap:7px}
+.top .btn svg{width:17px;height:17px}
+@media(max-width:1300px){nav.main a{padding:9px 11px}}
+/* форма: подсказка в строке с подписью */
+.phl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+form{gap:9px}
+form textarea{min-height:54px;height:54px}
+@media(min-width:901px) and (pointer:fine){.fz #f.in{transform:scale(1.025)}}
 </style>
 </head>
 <body>
@@ -583,7 +594,7 @@ nav.main a{white-space:nowrap;line-height:1.2}
 <h3>Заявка на отчёт</h3>
 <label class="fl2">Название компании<input name="company" id="company" autocomplete="organization" required placeholder="ОсОО «Фарма Плюс»"></label>
 <label class="fl2">ФИО<input name="name" id="name" autocomplete="name" required placeholder="Фамилия Имя Отчество"></label>
-<div class="fl2"><label for="phone">Телефон</label><div class="tel"><div class="ccw"><button type="button" class="ccbtn" id="ccbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Код страны"></button><ul class="cclist" id="cclist" role="listbox"></ul></div><select id="cc" class="ccnative" aria-hidden="true" tabindex="-1"><option value="996" data-len="9" data-g="3,3,3" data-ph="555 123 456" data-f="kg" data-n="Кыргызстан" selected>KG +996</option><option value="7" data-len="10" data-g="3,3,2,2" data-ph="701 123 45 67" data-f="kz" data-n="Казахстан">KZ +7</option><option value="7" data-len="10" data-g="3,3,2,2" data-ph="912 345 67 89" data-f="ru" data-n="Россия">RU +7</option><option value="998" data-len="9" data-g="2,3,2,2" data-ph="90 123 45 67" data-f="uz" data-n="Узбекистан">UZ +998</option><option value="992" data-len="9" data-g="2,3,2,2" data-ph="90 123 45 67" data-f="tj" data-n="Таджикистан">TJ +992</option><option value="994" data-len="9" data-g="2,3,2,2" data-ph="50 123 45 67" data-f="az" data-n="Азербайджан">AZ +994</option><option value="375" data-len="9" data-g="2,3,2,2" data-ph="29 123 45 67" data-f="by" data-n="Беларусь">BY +375</option><option value="995" data-len="9" data-g="3,2,2,2" data-ph="555 12 34 56" data-f="ge" data-n="Грузия">GE +995</option><option value="380" data-len="9" data-g="2,3,2,2" data-ph="50 123 45 67" data-f="ua" data-n="Украина">UA +380</option><option value="" data-n="Другая страна" data-len="0" data-g="3,3,3,3,3" data-ph="код страны и номер" data-f="xx">Другая</option></select><input name="phone" id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="555 123 456"></div><small class="hint" id="phint">Только цифры, 9 цифр после +996</small></div>
+<div class="fl2"><span class="phl"><label for="phone">Телефон</label><small class="hint" id="phint">Только цифры, 9 цифр после +996</small></span><div class="tel"><div class="ccw"><button type="button" class="ccbtn" id="ccbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Код страны"></button><ul class="cclist" id="cclist" role="listbox"></ul></div><select id="cc" class="ccnative" aria-hidden="true" tabindex="-1"><option value="996" data-len="9" data-g="3,3,3" data-ph="555 123 456" data-f="kg" data-n="Кыргызстан" selected>KG +996</option><option value="7" data-len="10" data-g="3,3,2,2" data-ph="701 123 45 67" data-f="kz" data-n="Казахстан">KZ +7</option><option value="7" data-len="10" data-g="3,3,2,2" data-ph="912 345 67 89" data-f="ru" data-n="Россия">RU +7</option><option value="998" data-len="9" data-g="2,3,2,2" data-ph="90 123 45 67" data-f="uz" data-n="Узбекистан">UZ +998</option><option value="992" data-len="9" data-g="2,3,2,2" data-ph="90 123 45 67" data-f="tj" data-n="Таджикистан">TJ +992</option><option value="994" data-len="9" data-g="2,3,2,2" data-ph="50 123 45 67" data-f="az" data-n="Азербайджан">AZ +994</option><option value="375" data-len="9" data-g="2,3,2,2" data-ph="29 123 45 67" data-f="by" data-n="Беларусь">BY +375</option><option value="995" data-len="9" data-g="3,2,2,2" data-ph="555 12 34 56" data-f="ge" data-n="Грузия">GE +995</option><option value="380" data-len="9" data-g="2,3,2,2" data-ph="50 123 45 67" data-f="ua" data-n="Украина">UA +380</option><option value="" data-n="Другая страна" data-len="0" data-g="3,3,3,3,3" data-ph="код страны и номер" data-f="xx">Другая</option></select><input name="phone" id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="555 123 456"></div></div>
 <label class="fl2">Почта<input name="email" id="email" type="email" autocomplete="email" required placeholder="name@company.kg"></label>
 <label class="fl2"><span>Какой отчёт нужен <em>— необязательно</em></span><textarea name="message" id="message" placeholder="Опишите задачу: какие отчёты нужны и как часто"></textarea></label>
 <label class="agree"><input type="checkbox" id="agree">Согласен на обработку данных для связи со мной</label>
@@ -595,7 +606,7 @@ nav.main a{white-space:nowrap;line-height:1.2}
 </main>
 
 <footer><div class="wrap">
-<span>© PharmaData.kg — фарм-аналитика в Кыргызстане</span>
+<span>© 2026 PharmaData.kg · Фарм-аналитика в Кыргызстане</span>
 <nav aria-label="Ссылки в подвале"><a href="#about">О нас</a><a href="#reports">Отчёты</a><a href="#process">Процесс</a><a href="#trust">Гарантии</a><a href="#order">Связаться</a></nav>
 </div></footer>
 <a class="float" href="https://wa.me/996999090662" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 0 1 16 5.4zm-4.4 5c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.6 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6l-.6-.4-2.2-1c-.3-.1-.5-.2-.7.1l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-1-2.4c-.2-.6-.5-.5-.7-.5h-.6z"/></svg></a>
@@ -681,7 +692,7 @@ const pt=document.getElementById('ptotal');
 if(pt){const po=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;setTimeout(()=>count(pt,+pt.dataset.to,1600),reduce?0:1500);po.disconnect()}},{threshold:.3});po.observe(pt)}
 // заявка: фокус → крупнее и размытый фон
 {const fm=document.getElementById('f'),dim=document.getElementById('fdim');
- fm.addEventListener('focusin',()=>document.body.classList.add('fz'));
+ fm.addEventListener('focusin',()=>{document.body.classList.add('fz');setTimeout(()=>{const r=fm.getBoundingClientRect();if(r.bottom>innerHeight-12||r.top<76)fm.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})},60)});
  fm.addEventListener('focusout',()=>setTimeout(()=>{if(!fm.contains(document.activeElement))document.body.classList.remove('fz')},120));
  dim.addEventListener('click',()=>{document.activeElement&&document.activeElement.blur();document.body.classList.remove('fz')});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fz')){document.activeElement.blur();document.body.classList.remove('fz')}});}
