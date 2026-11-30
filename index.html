@@ -374,6 +374,27 @@ form h3{font:700 22px Unbounded,sans-serif}
 .ps-n{display:block;text-align:right;font:500 10px Manrope,sans-serif;color:#8AA89C;margin-top:2px}
 @media(max-width:1060px){.promo{grid-template-columns:auto minmax(0,1fr)!important}.psheet{grid-column:1/-1;transform:none}}
 @media(max-width:620px){.promo{grid-template-columns:minmax(0,1fr)!important}}
+/* компактный блок заявки: форма целиком на экране */
+.order{padding-top:clamp(24px,3vw,36px);padding-bottom:clamp(28px,3vw,40px)}
+.order h2{font-size:clamp(24px,2.6vw,34px)}
+.order .lead{font-size:16px;margin-top:10px}
+form{gap:10px;padding:20px 22px;border-radius:22px}
+form h3{font-size:19px}
+.fl2{gap:4px}
+form input,form textarea{min-height:44px;padding:10px 13px}
+.ccbtn{min-height:44px}
+form textarea{min-height:60px;height:60px}
+.err:empty{display:none}
+form .btn{min-height:48px;padding:12px 20px}
+.links{gap:9px;margin-top:18px}
+.lk{padding:10px 14px;gap:13px;border-radius:16px}
+.lk .ci{width:42px;height:42px;border-radius:12px}
+.lk .ci svg{width:36px;height:36px}
+.lk .ci svg[viewBox="0 0 24 24"]{width:32px;height:32px}
+.lk small{font-size:12px;margin-bottom:1px}
+.lk b{font-size:15px}
+.lk .arr{width:20px;height:20px}
+.assure{margin-top:16px;font-size:14px;gap:8px}
 </style>
 </head>
 <body>
@@ -386,7 +407,7 @@ form h3{font:700 22px Unbounded,sans-serif}
 
 <header class="top" id="top"><div class="wrap">
 <a class="logo" href="#home" aria-label="PharmaData.kg — в начало"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M5 30V5H30M70 5H95V30M95 70V95H70M30 95H5V70" fill="none" stroke="#7CF2B4" stroke-width="10"/><path d="M40 20H60V40H80V60H60V80H40V60H20V40H40Z" fill="#fff"/></svg><span><span class="wm">Pharma<i>Data</i><small>.kg</small></span><span class="desc">Фарм-аналитика · Кыргызстан</span></span></a>
-<nav class="main" aria-label="Разделы сайта"><a href="#about">О нас</a><a href="#problem">Проблема</a><a href="#reports">Отчёты</a><a href="#process">Процесс</a><a href="#trust">Гарантии</a><a href="#faq">Вопросы</a></nav>
+<nav class="main" aria-label="Разделы сайта"><a href="#about">О нас</a><a href="#problem">Проблема</a><a href="#reports">Отчёты</a><a href="#process">Процесс</a><a href="#trust">Гарантии</a><a href="#faq">Вопросы</a><a href="#order">Контакты</a></nav>
 <a class="btn btn-neon" href="#order"><span>Обсудить отчёт</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div></header>
 
