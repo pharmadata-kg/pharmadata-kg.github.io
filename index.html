@@ -417,11 +417,11 @@ nav.main a{padding:9px 13px;font-size:14.5px}
 .top .btn svg{width:17px;height:17px}
 @media(max-width:1300px){nav.main a{padding:9px 11px}}
 /* форма: подсказка в строке с подписью */
-.phl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.phl{display:grid;grid-template-columns:var(--ccw,118px) minmax(0,1fr);column-gap:8px;align-items:baseline}.phl .hint{padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 form{gap:9px}
 form textarea{min-height:54px;height:54px}
 @media(min-width:901px) and (pointer:fine){.fz #f.in{transform:scale(1.025)}}
-footer .wrap{padding-right:72px}
+footer .wrap{padding-right:22px}
 .flogo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .flogo svg{width:34px;height:34px;flex:none}
 .flogo .wm{font-size:22px}
@@ -683,6 +683,7 @@ ccbtn.addEventListener('click',()=>{const on=!cclist.classList.contains('on');cc
 cclist.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cc.selectedIndex=+b.dataset.i;cc.dispatchEvent(new Event('change'));drawBtn();closeCC()});
 document.addEventListener('click',e=>{if(!e.target.closest('.ccw'))closeCC()});addEventListener('keydown',e=>{if(e.key==='Escape')closeCC()});
 drawBtn();
+const syncW=()=>{const w=document.querySelector('.ccw').offsetWidth;if(w)document.querySelector('.phl').style.setProperty('--ccw',w+'px')};syncW();addEventListener('resize',syncW);cclist.addEventListener('click',()=>setTimeout(syncW,0));document.fonts&&document.fonts.ready.then(syncW);
 const phoneOk=()=>{const n=+opt().dataset.len,d=digits();return n?d.length===n:(d.length>=8&&d.length<=15)};
 const fullPhone=()=>{const o=opt();return o.value?'+'+o.value+' '+fmtP(digits()):'+'+digits()};
 // баннер: матрица цифр и годовая таблица
