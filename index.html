@@ -351,7 +351,8 @@ form h3{font:700 22px Unbounded,sans-serif}
 .pillars .card{box-shadow:0 18px 40px rgba(13,59,46,.08)}
 @media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.pillars{grid-template-columns:minmax(0,1fr)}}
-.pmx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55;pointer-events:none}
+.pmx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.5;pointer-events:none;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.12) 45%,rgba(0,0,0,.55) 72%,#000 100%);mask:linear-gradient(90deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.12) 45%,rgba(0,0,0,.55) 72%,#000 100%)}
+.ptitle,.pdesc,.ptag{position:relative;text-shadow:0 2px 14px rgba(11,42,48,.9)}.ptag{text-shadow:none}
 .promo{grid-template-columns:auto minmax(0,1fr) minmax(250px,330px)!important;min-height:250px}
 .ptext .pside{display:flex;align-items:center;gap:22px;justify-items:start;margin-top:10px;flex-wrap:wrap}
 .ptext .pleft{text-align:left}
@@ -634,7 +635,7 @@ const pmx=document.getElementById('pmx');
 if(pmx&&!reduce){const ctx=pmx.getContext('2d');let cols=[],run=false,W=0,H=0;const fs=14;
  const size=()=>{const r=pmx.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;pmx.width=W*d;pmx.height=H*d;ctx.setTransform(d,0,0,d,0,0);cols=Array.from({length:Math.ceil(W/fs)},()=>Math.random()*-40)};
  const tick=()=>{if(!run)return;ctx.fillStyle='rgba(11,42,48,.16)';ctx.fillRect(0,0,W,H);ctx.font='600 '+fs+'px Unbounded,monospace';
-  cols.forEach((y,i)=>{const ch=Math.random()<.85?String(Math.floor(Math.random()*10)):'%';ctx.fillStyle=Math.random()<.04?'#FFC857':'rgba(124,242,180,.55)';ctx.fillText(ch,i*fs,y*fs);cols[i]=y*fs>H&&Math.random()>.975?0:y+.55});
+  cols.forEach((y,i)=>{const ch=Math.random()<.85?String(Math.floor(Math.random()*10)):'%';ctx.fillStyle=Math.random()<.03?'rgba(255,200,87,.7)':'rgba(124,242,180,.4)';ctx.fillText(ch,i*fs,y*fs);cols[i]=y*fs>H&&Math.random()>.975?0:y+.55});
   setTimeout(()=>requestAnimationFrame(tick),55)};
  new ResizeObserver(size).observe(pmx);size();
  new IntersectionObserver(es=>{for(const e of es){run=e.isIntersecting;if(run)tick()}}).observe(pmx);}
