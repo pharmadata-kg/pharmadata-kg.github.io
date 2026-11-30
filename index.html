@@ -430,6 +430,52 @@ footer .wrap{padding-right:22px}
 .ic.x{background:linear-gradient(160deg,#2A8A69,#0F4D3B);box-shadow:0 10px 22px rgba(13,59,46,.3),inset 0 1px 0 rgba(255,255,255,.3)}
 .card:has(.ic.x){background:linear-gradient(160deg,#F4FFF9,#E3F8EE);border-color:#9FE9C4}
 .card:has(.ic.x)::after{content:"Дополнительно";position:absolute;top:22px;right:22px;font:700 11px Manrope,sans-serif;color:#0B2A30;background:var(--gold);border-radius:99px;padding:4px 10px}
+/* раздел «Чистые данные» */
+.clean{background:#fff;color:#0D3B2E;--ink:#0D3B2E;--soft:#41695C;--line:#CFEBDD}
+.clean .kicker{color:var(--green)}.clean .hl{background-image:linear-gradient(#B8F5D6,#B8F5D6)}.clean .in .hl,.clean .hl.in{color:#0D3B2E}
+.cl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.clist{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.clist li{display:flex;gap:12px;align-items:flex-start;color:var(--soft);font-size:15.5px}
+.clist li svg{width:22px;height:22px;flex:none;margin-top:1px}
+.clist b{color:#0D3B2E}
+.demo{background:#F4FBF7;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 30px 60px rgba(13,59,46,.1)}
+.dtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px}
+.dtabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:10px;background:none;font:700 14px Manrope,sans-serif;color:var(--soft);cursor:pointer;transition:background .25s,color .25s}
+.dtabs button i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#E3F3EB;font:800 11px Unbounded,sans-serif;color:var(--green)}
+.dtabs button[aria-selected=true]{background:#0D3B2E;color:#fff}.dtabs button[aria-selected=true] i{background:var(--mint);color:#0B2A30}
+.dprog{height:3px;background:#E3F3EB;border-radius:3px;margin:10px 4px 14px;overflow:hidden}
+.dprog span{display:block;height:100%;width:0;background:var(--green)}
+.dpanes{position:relative;min-height:300px}
+.dpane{position:absolute;inset:0;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .45s,transform .45s}
+.dpane.on{position:relative;opacity:1;transform:none;pointer-events:auto}
+.dt{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.dt th{background:#E9F6EF;color:#1F6B53;font-size:11.5px;text-align:left;padding:8px}
+.dt td{padding:8px;border-top:1px solid #EEF6F2;color:#0D3B2E;white-space:normal}
+.dt td.n,.dt th.n{text-align:right;white-space:nowrap}
+.dt mark.w{background:#FFE7E3;color:#B23A2E;border-radius:4px;padding:0 3px}
+.dt tr.dup td{background:#FFF1EE;text-decoration:line-through;text-decoration-color:#E0685A}
+.dt tr.gone td{color:#9DB8AD;font-style:italic;background:#F7FBF9}
+.dt b.new{background:#DDFBEA;color:#0D3B2E;border-radius:4px;padding:0 4px;font-weight:700}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip-r,.chip-g{font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px}
+.chip-r{background:#FFE7E3;color:#B23A2E}.chip-g{background:#DDFBEA;color:#1F6B53}
+.dnote{margin-top:10px;font-size:13.5px;font-weight:700;color:#B23A2E}.dnote.ok{color:#1F6B53}
+.dh{font-weight:700;font-size:14px;margin-bottom:10px}
+.rbars{display:grid;gap:9px}
+.rb{display:grid;grid-template-columns:92px minmax(0,1fr) 52px;align-items:center;gap:10px;font-size:13.5px;font-weight:600}
+.rb i{display:block;height:16px;border-radius:5px;background:linear-gradient(90deg,#5FE0A0,#1F9E6A);width:0;transition:width 1s cubic-bezier(.3,1,.4,1)}
+.dpane.on .rb i{width:var(--w)}
+.rb.hot i{background:linear-gradient(90deg,#FFB0A5,#E0685A)}
+.rb.hot span,.rb.hot b{color:#C2463A;font-weight:800}
+.rb b{text-align:right}.rb b.up{color:#1F9E6A}.rb b.dn{color:#C2463A}
+.rb.hot{animation:hotp 2s 1s ease-in-out infinite;border-radius:8px}
+@keyframes hotp{50%{background:rgba(255,138,122,.12)}}
+.dins{margin-top:14px;background:#FFF6E0;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6A4A00;line-height:1.5}
+.dins b{color:#4D3500}
+@media(max-width:900px){.cl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.dtabs button{font-size:12px;gap:5px}.dtabs button i{display:none}.dt{font-size:11.5px}.dt td,.dt th{padding:6px 5px}.dpanes{min-height:360px}.rb{grid-template-columns:76px minmax(0,1fr) 44px}}
+html{overflow-x:clip}
+.dpanes{overflow:hidden}
 </style>
 </head>
 <body>
@@ -542,6 +588,57 @@ footer .wrap{padding-right:22px}
 <section class="band night" id="process"><div class="wrap">
 <div class="head2 rv"><span class="kicker">Как это работает</span><h2>От заявки до отчёта — 4 шага</h2><p class="lead">Дальше работаем по графику: каждый месяц вы получаете свод без лишних напоминаний.</p></div>
 <ol class="steps rv" id="steps"><li class="step"><span class="dot">1</span><h3>Заявка</h3><p>Пишете нам — уточняем задачу, разрезы и формат отчёта.</p><span class="when">Сегодня</span></li><li class="step"><span class="dot">2</span><h3>Договор и NDA</h3><p>Подписываем договор и соглашение о конфиденциальности.</p><span class="when">До передачи данных</span></li><li class="step"><span class="dot">3</span><h3>Данные</h3><p>Присылаете выгрузки дистрибьюторов и аптечных сетей — как есть.</p><span class="when">В удобном формате</span></li><li class="step"><span class="dot">4</span><h3>Отчёт</h3><p>Получаете готовый отчёт в Excel. Дальше — каждый месяц по графику.</p><span class="when">За 24 часа</span></li></ol>
+</div></section>
+
+<section class="band clean" id="clean"><div class="wrap cl">
+<div class="rv">
+<span class="kicker">Точность данных</span>
+<h2>Сначала <span class="hl">чистые данные</span> — потом выводы</h2>
+<p class="lead">В выгрузках дистрибьюторов один и тот же препарат записан по-разному, строки дублируются, у аптек нет региона. Если свести их «как есть», отчёт покажет неверную картину. Поэтому каждый отчёт мы начинаем с очистки.</p>
+<ul class="clist">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#1F9E6A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Убираем дубли</b> — повторные строки и пересланные дважды выгрузки</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#1F9E6A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Приводим к справочникам</b> — препарат, форма и дозировка; аптека и сеть; регион и город</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#1F9E6A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Сверяем итоги</b> — суммы после очистки сходятся с исходными выгрузками</span></li>
+</ul>
+</div>
+<div class="demo rv d2" id="demo">
+<div class="dtabs" role="tablist"><button type="button" role="tab" data-s="0" aria-selected="true"><i>1</i>Сырые выгрузки</button><button type="button" role="tab" data-s="1" aria-selected="false"><i>2</i>После очистки</button><button type="button" role="tab" data-s="2" aria-selected="false"><i>3</i>Вывод</button></div>
+<div class="dprog"><span id="dbar"></span></div>
+<div class="dpanes">
+<div class="dpane on" data-p="0">
+<table class="dt"><thead><tr><th>Источник</th><th>Наименование</th><th>Аптека</th><th class="n">Уп.</th></tr></thead><tbody>
+<tr><td>Дистр. 1</td><td>Препарат А 500мг №10</td><td>Сеть А, ул. Центральная</td><td class="n">40</td></tr>
+<tr class="bad"><td>Дистр. 2</td><td><mark class="w">ПРЕП.А таб 500 N10</mark></td><td><mark class="w">Сеть-А аптека 3</mark></td><td class="n">25</td></tr>
+<tr class="bad dup"><td>Дистр. 1</td><td>Препарат А 500мг №10</td><td>Сеть А, ул. Центральная</td><td class="n">40</td></tr>
+<tr class="bad"><td>Дистр. 3</td><td><mark class="w">Preparat A 0,5г х10</mark></td><td><mark class="w">Аптека №7</mark></td><td class="n">18</td></tr>
+</tbody></table>
+<div class="dchips"><span class="chip-r">Дубль строки</span><span class="chip-r">3 названия одного препарата</span><span class="chip-r">Аптеки без региона</span></div>
+<p class="dnote">Итог «как есть»: 123 уп. — завышен на 40 из-за дубля</p>
+</div>
+<div class="dpane" data-p="1">
+<table class="dt"><thead><tr><th>Препарат (справочник)</th><th>Аптека / сеть</th><th>Регион</th><th class="n">Уп.</th></tr></thead><tbody>
+<tr><td>Препарат А, таб. 500 мг №10</td><td>Сеть А, аптека 1</td><td>Бишкек</td><td class="n">40</td></tr>
+<tr><td>Препарат А, таб. 500 мг №10</td><td>Сеть А, аптека 3</td><td><b class="new">Нарын</b></td><td class="n">25</td></tr>
+<tr class="gone"><td colspan="3">Дубль удалён</td><td class="n">—</td></tr>
+<tr><td>Препарат А, таб. 500 мг №10</td><td>Аптека №7 (не сеть)</td><td><b class="new">Ош</b></td><td class="n">18</td></tr>
+</tbody></table>
+<div class="dchips"><span class="chip-g">Дубли удалены</span><span class="chip-g">Одно название по справочнику</span><span class="chip-g">У каждой аптеки есть регион</span></div>
+<p class="dnote ok">Итог после очистки: 83 уп. — совпадает с исходными выгрузками без повторов</p>
+</div>
+<div class="dpane" data-p="2">
+<p class="dh">Препарат А · розничные продажи, ноябрь к октябрю</p>
+<div class="rbars">
+<div class="rb"><span>Бишкек</span><i style="--w:72%"></i><b class="up">+6%</b></div>
+<div class="rb"><span>Чуй</span><i style="--w:64%"></i><b class="up">+4%</b></div>
+<div class="rb"><span>Ош</span><i style="--w:58%"></i><b class="up">+2%</b></div>
+<div class="rb"><span>Иссык-Куль</span><i style="--w:44%"></i><b class="dn">−3%</b></div>
+<div class="rb hot"><span>Нарын</span><i style="--w:26%"></i><b class="dn">−18%</b></div>
+</div>
+<div class="dins"><b>Нарын: −18% при стабильных отгрузках.</b> Товар в аптеках есть, а покупатели берут меньше. Что сделать: перераспределить визиты медпредставителей и часть маркетингового бюджета в регион, проверить остатки и цены в аптеках.</div>
+</div>
+</div>
+<p class="small">Данные вымышленные, только для примера.</p>
+</div>
 </div></section>
 
 <section class="band light" id="example"><div class="wrap ex">
@@ -706,6 +803,12 @@ if(pt){const po=new IntersectionObserver(es=>{for(const e of es){if(!e.isInterse
  fm.addEventListener('focusout',()=>setTimeout(()=>{if(!fm.contains(document.activeElement))document.body.classList.remove('fz')},120));
  dim.addEventListener('click',()=>{document.activeElement&&document.activeElement.blur();document.body.classList.remove('fz')});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fz')){document.activeElement.blur();document.body.classList.remove('fz')}});}
+// пример очистки данных: шаги переключаются сами, можно нажимать
+{const demo=document.getElementById('demo');if(demo){const tabs=[...demo.querySelectorAll('.dtabs button')],panes=[...demo.querySelectorAll('.dpane')],bar=document.getElementById('dbar');let cur=0,timer=null,auto=true,t0=0;const DUR=6500;
+ const show=i=>{cur=i;tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===i));panes.forEach((p,k)=>p.classList.toggle('on',k===i));t0=performance.now()};
+ const loop=t=>{if(!auto){bar.style.width='0';return}const p=Math.min(1,(t-t0)/DUR);bar.style.width=(p*100)+'%';if(p>=1)show((cur+1)%3);timer=requestAnimationFrame(loop)};
+ tabs.forEach((b,i)=>b.addEventListener('click',()=>{auto=false;cancelAnimationFrame(timer);bar.style.width='0';show(i)}));
+ if(reduce){auto=false}else{new IntersectionObserver((es,o)=>{for(const e of es)if(e.isIntersecting){show(0);timer=requestAnimationFrame(loop);o.disconnect()}},{threshold:.35}).observe(demo)}}}
 const top=document.getElementById('top');
 const onScroll=()=>top.classList.toggle('solid',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;el.classList.add('in');for(const c of el.querySelectorAll('.cnt'))count(c,+c.dataset.to,1500);if(el.classList.contains('cnt'))count(el,+el.dataset.to,1500);io.unobserve(el)}},{threshold:.25});
